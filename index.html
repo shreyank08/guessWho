@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Wars Sequel Guess Who Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--color-bg:#eef3f7;--color-surface:#fff;--color-surface-2:#f6f9fc;--color-surface-offset:#e8eef5;--color-border:rgba(11,18,32,.12);--color-text:#162030;--color-text-muted:#4c5b70;--color-text-faint:#738198;--color-primary:#0f8e87;--color-primary-hover:#0a6f69;--color-accent:#c97715;--color-danger:#c13e3e;--color-success:#226d3f;--radius-sm:.375rem;--radius-md:.65rem;--radius-lg:1rem;--radius-xl:1.25rem;--radius-full:999px;--shadow-lg:0 18px 48px rgba(25,40,65,.12);--font-display:'Orbitron',sans-serif;--font-body:'Inter',sans-serif}
+    [data-theme="dark"]{--color-bg:#07111e;--color-surface:#0d1726;--color-surface-2:#122034;--color-surface-offset:#0a1421;--color-border:rgba(255,255,255,.12);--color-text:#eef4ff;--color-text-muted:#a8b5c7;--color-text-faint:#738198;--color-primary:#53d1ca;--color-primary-hover:#29b5ae;--color-accent:#ffb661;--color-danger:#ff7b7b;--color-success:#59d68a;--shadow-lg:0 22px 55px rgba(0,0,0,.38)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:none;text-size-adjust:none;scroll-behavior:smooth}body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;color:var(--color-text);background:radial-gradient(circle at top,rgba(83,209,202,.12),transparent 22%),var(--color-bg)}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none}a{color:inherit}img,svg{display:block;max-width:100%} .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .app{max-width:1280px;margin:0 auto;padding:var(--space-4)} .topbar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-4) 0} .brand{display:flex;align-items:center;gap:var(--space-3)} .logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(83,209,202,.25),transparent);border:1px solid var(--color-border)} .title{font-family:var(--font-display);font-size:var(--text-lg);letter-spacing:.08em;text-transform:uppercase}.subtitle{font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
+    .btn,.icon-btn,.field input,.field select,.guess-select{min-height:44px;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface);transition:all .18s ease}.btn,.icon-btn{padding:.85rem 1rem}.btn:hover,.icon-btn:hover{transform:translateY(-1px);border-color:rgba(83,209,202,.42)} .btn-primary{background:var(--color-primary);color:#041515;border-color:transparent;font-weight:700}.btn-primary:hover{background:var(--color-primary-hover)} .btn-danger{background:rgba(255,123,123,.12)} .btn-soft{background:rgba(83,209,202,.08)}
+    .panel{background:linear-gradient(180deg,var(--color-surface),var(--color-surface-2));border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-5);box-shadow:var(--shadow-lg)}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-6);padding:var(--space-4) 0 var(--space-6)} .hero h1{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.02;text-transform:uppercase;max-width:12ch} .hero p{margin-top:var(--space-4);max-width:60ch;color:var(--color-text-muted)} .badge-row{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-4)} .badge{font-size:var(--text-xs);padding:.45rem .8rem;border-radius:var(--radius-full);border:1px solid rgba(83,209,202,.22);background:rgba(83,209,202,.1);text-transform:uppercase;letter-spacing:.08em}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)} .stack{display:grid;gap:var(--space-4)} .section-title{font-size:var(--text-lg);margin-bottom:var(--space-2)} .muted{color:var(--color-text-muted)} .tiny{font-size:var(--text-xs);color:var(--color-text-faint)}
+    .field{display:grid;gap:var(--space-2)} .field input,.field select,.guess-select{padding:.9rem 1rem;background:var(--color-surface-offset)} .row{display:flex;gap:var(--space-3);flex-wrap:wrap} .status{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);border:1px solid rgba(83,209,202,.2);background:rgba(83,209,202,.08)}
+    .room-code{font-family:var(--font-display);font-size:var(--text-xl);letter-spacing:.12em;padding:.75rem 1rem;border-radius:var(--radius-lg);border:1px solid rgba(83,209,202,.28);display:inline-block;background:rgba(83,209,202,.08)}
+    .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3)} .card{padding:var(--space-3);border-radius:var(--radius-lg);border:1px solid var(--color-border);background:var(--color-surface-offset);text-align:left;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-2);transition:all .18s ease} .card:hover{transform:translateY(-2px)} .card.crossed{opacity:.28;filter:grayscale(.8)} .card.selected{outline:2px solid var(--color-primary)} .chips{display:flex;flex-wrap:wrap;gap:.35rem} .chip{font-size:12px;padding:.22rem .45rem;border-radius:var(--radius-full);border:1px solid var(--color-border);background:rgba(255,255,255,.04)}
+    .questions,.history{display:grid;gap:var(--space-2)} .question-btn{padding:.85rem 1rem;border-radius:var(--radius-md);background:var(--color-surface-offset);border:1px solid var(--color-border);text-align:left;min-height:44px} .question-btn.active,.question-btn:hover{background:rgba(83,209,202,.08);border-color:rgba(83,209,202,.35)}
+    .winner{padding:var(--space-4);border-radius:var(--radius-md);background:rgba(255,182,97,.12);border:1px solid rgba(255,182,97,.26)}
+    .hidden{display:none !important}
+    @media (max-width:960px){.hero,.grid-2{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:560px){.board{grid-template-columns:1fr}.topbar{flex-direction:column;align-items:flex-start}.hero h1{max-width:none}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to content</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4c2.7 2.4 4 5 4 8s-1.3 5.6-4 8c-2.7-2.4-4-5-4-8s1.3-5.6 4-8Z"></path></svg>
+        </div>
+        <div>
+          <div class="title">Sequel Guess Who Online</div>
+          <div class="subtitle">GitHub Pages and Vercel ready</div>
+        </div>
+      </div>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="panel">
+          <h1>Play with a friend in minutes.</h1>
+          <p>This version is designed for static hosting and uses Supabase Realtime Broadcast for room sharing. Add your Supabase URL and anon key below, publish the single file, and send the page link plus room code to your friend.</p>
+          <div class="badge-row">
+            <span class="badge">Static hosting</span>
+            <span class="badge">Realtime rooms</span>
+            <span class="badge">No server code</span>
+          </div>
+          <div class="stack" style="margin-top: var(--space-5)">
+            <div class="field">
+              <label class="tiny" for="supabaseUrl">Supabase project URL</label>
+              <input id="supabaseUrl" placeholder="https://YOUR-PROJECT.supabase.co" />
+            </div>
+            <div class="field">
+              <label class="tiny" for="supabaseKey">Supabase anon key</label>
+              <input id="supabaseKey" placeholder="Paste your anon key" />
+            </div>
+            <div class="row">
+              <button id="connectBtn" class="btn btn-primary">Connect realtime</button>
+              <button id="saveConfigBtn" class="btn btn-soft">Apply config</button>
+            </div>
+            <div id="connectStatus" class="status">1. Create a Supabase project. 2. Paste URL and anon key. 3. Click Connect realtime.</div>
+          </div>
+        </div>
+
+        <aside class="panel stack">
+          <div>
+            <h2 class="section-title">Quick start</h2>
+            <p class="muted">On Supabase, enable Realtime and use Broadcast channels. Then host this file on Vercel or GitHub Pages and both players join the same room code.</p>
+          </div>
+          <div class="questions">
+            <div class="question-btn">1. Host this file as index.html.</div>
+            <div class="question-btn">2. Paste your Supabase URL and anon key.</div>
+            <div class="question-btn">3. Create or join a room.</div>
+            <div class="question-btn">4. Share the page link and room code.</div>
+          </div>
+          <p class="tiny">Realtime broadcast messages are sent over WebSockets by Supabase client channels, which suits browser multiplayer without writing your own WebSocket server.</p>
+        </aside>
+      </section>
+
+      <section id="lobbySection" class="grid-2">
+        <section class="panel stack">
+          <div>
+            <h2 class="section-title">Lobby</h2>
+            <p class="muted">Create a fresh room or join an existing one with a short code.</p>
+          </div>
+          <div class="field">
+            <label class="tiny" for="playerName">Your player name</label>
+            <input id="playerName" placeholder="Player name" value="Player" />
+          </div>
+          <div class="row">
+            <button id="createRoomBtn" class="btn btn-primary">Create room</button>
+            <button id="leaveRoomBtn" class="btn btn-danger hidden">Leave room</button>
+          </div>
+          <div class="field">
+            <label class="tiny" for="joinCode">Join room code</label>
+            <input id="joinCode" maxlength="6" placeholder="ABCD12" />
+          </div>
+          <button id="joinRoomBtn" class="btn">Join room</button>
+          <div id="roomStatus" class="status">Not connected to a room yet.</div>
+        </section>
+
+        <section class="panel stack">
+          <div>
+            <h2 class="section-title">Current room</h2>
+            <p class="muted">Send this code to your friend after one of you creates a room.</p>
+          </div>
+          <div id="roomCodeBox" class="room-code">----</div>
+          <div class="row">
+            <button id="copyCodeBtn" class="btn">Copy room code</button>
+            <button id="copyLinkBtn" class="btn">Copy page link</button>
+          </div>
+          <div id="playersBox" class="status">Waiting for players.</div>
+        </section>
+      </section>
+
+      <section id="gameSection" class="grid-2 hidden" style="margin-top: var(--space-6)">
+        <section class="panel stack">
+          <div>
+            <h2 class="section-title">Questions</h2>
+            <p class="muted">Select a question, answer it out loud to your friend, then sync the result to both boards.</p>
+          </div>
+          <div id="turnBar" class="status">No active turn yet.</div>
+          <div id="secretBar" class="status">Your secret character will appear here after both players join.</div>
+          <div id="questionList" class="questions"></div>
+          <div class="row">
+            <button id="answerYesBtn" class="btn btn-primary">Answer yes</button>
+            <button id="answerNoBtn" class="btn">Answer no</button>
+            <button id="endTurnBtn" class="btn">End turn</button>
+          </div>
+          <div id="historyBox" class="history"></div>
+        </section>
+
+        <section class="panel stack">
+          <div>
+            <h2 class="section-title">Board</h2>
+            <p class="muted">Tap to cross out characters on your own board. Double-tap to highlight a strong candidate.</p>
+          </div>
+          <div id="board" class="board"></div>
+          <div class="field">
+            <label class="tiny" for="guessSelect">Final guess</label>
+            <select id="guessSelect" class="guess-select"></select>
+          </div>
+          <button id="guessBtn" class="btn btn-primary">Make final guess</button>
+          <div id="winnerBox" class="winner hidden"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const characters = [
+      { name:'Rey', side:'Light', species:'Human', role:'Jedi', mask:false, pilot:false, droid:false, legacy:false, weapon:'Lightsaber', leader:false, gender:'Woman' },
+      { name:'Finn', side:'Light', species:'Human', role:'Resistance', mask:false, pilot:false, droid:false, legacy:false, weapon:'Blaster', leader:false, gender:'Man' },
+      { name:'Poe Dameron', side:'Light', species:'Human', role:'Pilot', mask:false, pilot:true, droid:false, legacy:false, weapon:'Blaster', leader:true, gender:'Man' },
+      { name:'Kylo Ren', side:'Dark', species:'Human', role:'Force User', mask:true, pilot:false, droid:false, legacy:true, weapon:'Lightsaber', leader:true, gender:'Man' },
+      { name:'Leia Organa', side:'Light', species:'Human', role:'General', mask:false, pilot:false, droid:false, legacy:true, weapon:'Blaster', leader:true, gender:'Woman' },
+      { name:'Han Solo', side:'Light', species:'Human', role:'Smuggler', mask:false, pilot:true, droid:false, legacy:true, weapon:'Blaster', leader:false, gender:'Man' },
+      { name:'Rose Tico', side:'Light', species:'Human', role:'Resistance', mask:false, pilot:false, droid:false, legacy:false, weapon:'Blaster', leader:false, gender:'Woman' },
+      { name:'BB-8', side:'Light', species:'Droid', role:'Astromech', mask:false, pilot:false, droid:true, legacy:false, weapon:'None', leader:false, gender:'Droid' },
+      { name:'Supreme Leader Snoke', side:'Dark', species:'Unknown', role:'Supreme Leader', mask:false, pilot:false, droid:false, legacy:false, weapon:'Force', leader:true, gender:'Man' },
+      { name:'General Hux', side:'Dark', species:'Human', role:'General', mask:false, pilot:false, droid:false, legacy:false, weapon:'Blaster', leader:true, gender:'Man' },
+      { name:'Chewbacca', side:'Light', species:'Wookiee', role:'Co-pilot', mask:false, pilot:true, droid:false, legacy:true, weapon:'Bowcaster', leader:false, gender:'Man' },
+      { name:'Captain Phasma', side:'Dark', species:'Human', role:'Captain', mask:true, pilot:false, droid:false, legacy:false, weapon:'Blaster', leader:true, gender:'Woman' }
+    ];
+
+    const questions = [
+      { text:'Are they aligned with the Light side or Resistance?', key:'side', value:'Light' },
+      { text:'Are they on the Dark side or First Order?', key:'side', value:'Dark' },
+      { text:'Do they wear a mask or helmet?', key:'mask', value:true },
+      { text:'Are they a pilot or frequent flyer?', key:'pilot', value:true },
+      { text:'Are they a droid?', key:'droid', value:true },
+      { text:'Are they a legacy character from earlier films?', key:'legacy', value:true },
+      { text:'Do they use a lightsaber or Force powers as their main threat?', key:'weapon', value:'Lightsaber', altValue:'Force' },
+      { text:'Are they a leader or commander?', key:'leader', value:true },
+      { text:'Are they a woman?', key:'gender', value:'Woman' },
+      { text:'Are they human?', key:'species', value:'Human' }
+    ];
+
+    const state = {
+      supabase: null,
+      channel: null,
+      playerId: crypto.randomUUID(),
+      roomCode: null,
+      roomState: null,
+      selectedQuestion: null,
+      boardMarks: new Set(),
+      boardHighlight: null,
+      connected: false
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const els = {
+      supabaseUrl: $('#supabaseUrl'), supabaseKey: $('#supabaseKey'), connectBtn: $('#connectBtn'), saveConfigBtn: $('#saveConfigBtn'), connectStatus: $('#connectStatus'),
+      createRoomBtn: $('#createRoomBtn'), joinRoomBtn: $('#joinRoomBtn'), leaveRoomBtn: $('#leaveRoomBtn'), roomStatus: $('#roomStatus'), roomCodeBox: $('#roomCodeBox'), playersBox: $('#playersBox'),
+      playerName: $('#playerName'), joinCode: $('#joinCode'), gameSection: $('#gameSection'), questionList: $('#questionList'), historyBox: $('#historyBox'),
+      turnBar: $('#turnBar'), secretBar: $('#secretBar'), board: $('#board'), guessSelect: $('#guessSelect'), winnerBox: $('#winnerBox'),
+      copyCodeBtn: $('#copyCodeBtn'), copyLinkBtn: $('#copyLinkBtn'), answerYesBtn: $('#answerYesBtn'), answerNoBtn: $('#answerNoBtn'), endTurnBtn: $('#endTurnBtn'), guessBtn: $('#guessBtn'), themeToggle: $('#themeToggle')
+    };
+
+    function randomCode() {
+      return Math.random().toString(36).slice(2, 8).toUpperCase();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function evaluateQuestion(character, q) {
+      if (q.altValue) return character[q.key] === q.value || character[q.key] === q.altValue;
+      return character[q.key] === q.value;
+    }
+
+    function playerName(playerId) {
+      return state.roomState?.players?.[playerId]?.name || 'Player';
+    }
+
+    function currentTurnPlayerId() {
+      return state.roomState?.turnOrder?.[state.roomState?.turnIndex || 0] || null;
+    }
+
+    function yourSecret() {
+      return state.roomState?.secrets?.[state.playerId] || null;
+    }
+
+    function opponentId() {
+      const ids = Object.keys(state.roomState?.players || {});
+      return ids.find((id) => id !== state.playerId) || null;
+    }
+
+    function saveFields() {
+      state.supabaseUrl = els.supabaseUrl.value.trim();
+      state.supabaseKey = els.supabaseKey.value.trim();
+      setStatus('Config applied. Now connect realtime.');
+    }
+
+    function setStatus(msg) { els.connectStatus.textContent = msg; }
+    function roomMessage(msg) { els.roomStatus.textContent = msg; }
+
+    async function connectRealtime() {
+      saveFields();
+      if (!state.supabaseUrl || !state.supabaseKey) {
+        setStatus('Paste both Supabase URL and anon key.');
+        return;
+      }
+      try {
+        state.supabase = createClient(state.supabaseUrl, state.supabaseKey);
+        state.connected = true;
+        setStatus('Realtime client ready. Create or join a room now.');
+      } catch (e) {
+        setStatus('Could not create realtime client. Check your values.');
+      }
+    }
+
+    function initialRoomState(hostId, hostName, roomCode) {
+      const pool = shuffle(characters).slice(0, 2);
+      return {
+        roomCode,
+        hostId,
+        players: {
+          [hostId]: { name: hostName, joinedAt: Date.now() }
+        },
+        turnOrder: [hostId],
+        turnIndex: 0,
+        secrets: {
+          [hostId]: pool[0].name
+        },
+        history: [],
+        winner: null,
+        started: false,
+        updatedAt: Date.now()
+      };
+    }
+
+    async function subscribeRoom(roomCode, asHost = false) {
+      if (!state.connected || !state.supabase) {
+        roomMessage('Connect realtime first.');
+        return;
+      }
+      if (state.channel) await state.channel.unsubscribe();
+      state.roomCode = roomCode;
+      state.channel = state.supabase.channel(`guess-who:${roomCode}`, { config: { broadcast: { self: true } } });
+
+      state.channel
+        .on('broadcast', { event: 'room_state' }, ({ payload }) => {
+          if (!payload?.state) return;
+          state.roomState = payload.state;
+          renderAll();
+        })
+        .subscribe(async (status) => {
+          if (status === 'SUBSCRIBED') {
+            roomMessage(`Connected to room ${roomCode}.`);
+            if (asHost) {
+              const hostName = els.playerName.value.trim() || 'Host';
+              state.roomState = initialRoomState(state.playerId, hostName, roomCode);
+              await broadcastState();
+            } else {
+              await sendJoin();
+            }
+          }
+        });
+    }
+
+    async function broadcastState() {
+      if (!state.channel || !state.roomState) return;
+      state.roomState.updatedAt = Date.now();
+      await state.channel.send({
+        type: 'broadcast',
+        event: 'room_state',
+        payload: { state: state.roomState }
+      });
+    }
+
+    async function sendJoin() {
+      if (!state.channel) return;
+      await state.channel.send({
+        type: 'broadcast',
+        event: 'join_request',
+        payload: { playerId: state.playerId, name: els.playerName.value.trim() || 'Player' }
+      });
+    }
+
+    function attachJoinListener() {
+      if (!state.channel) return;
+      state.channel.on('broadcast', { event: 'join_request' }, async ({ payload }) => {
+        if (!state.roomState || state.roomState.winner) return;
+        const { playerId, name } = payload || {};
+        if (!playerId || state.roomState.players[playerId]) return;
+        const usedSecrets = new Set(Object.values(state.roomState.secrets || {}));
+        const nextSecret = characters.find((c) => !usedSecrets.has(c.name))?.name || shuffle(characters)[0].name;
+        state.roomState.players[playerId] = { name, joinedAt: Date.now() };
+        state.roomState.secrets[playerId] = nextSecret;
+        state.roomState.turnOrder = Object.keys(state.roomState.players).slice(0, 2);
+        state.roomState.started = state.roomState.turnOrder.length === 2;
+        if (state.roomState.turnOrder.length > 2) {
+          delete state.roomState.players[playerId];
+          delete state.roomState.secrets[playerId];
+        }
+        await broadcastState();
+      });
+    }
+
+    function renderQuestions() {
+      els.questionList.innerHTML = '';
+      questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'question-btn' + (state.selectedQuestion === idx ? ' active' : '');
+        btn.textContent = q.text;
+        btn.addEventListener('click', () => {
+          state.selectedQuestion = idx;
+          renderQuestions();
+        });
+        els.questionList.appendChild(btn);
+      });
+    }
+
+    function renderBoard() {
+      els.board.innerHTML = '';
+      characters.forEach((char) => {
+        const card = document.createElement('button');
+        const crossed = state.boardMarks.has(char.name);
+        const selected = state.boardHighlight === char.name;
+        card.className = 'card' + (crossed ? ' crossed' : '') + (selected ? ' selected' : '');
+        card.innerHTML = `<div><div style="font-weight:700">${char.name}</div><div class="tiny">${char.role}</div></div><div class="chips"><span class="chip">${char.side}</span><span class="chip">${char.species}</span><span class="chip">${char.weapon}</span></div>`;
+        card.addEventListener('click', () => {
+          if (state.boardMarks.has(char.name)) state.boardMarks.delete(char.name); else state.boardMarks.add(char.name);
+          renderBoard();
+        });
+        card.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          state.boardHighlight = state.boardHighlight === char.name ? null : char.name;
+          renderBoard();
+        });
+        els.board.appendChild(card);
+      });
+    }
+
+    function renderGuessOptions() {
+      els.guessSelect.innerHTML = characters.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+    }
+
+    function renderHistory() {
+      const history = state.roomState?.history || [];
+      els.historyBox.innerHTML = history.length
+        ? history.slice(-8).reverse().map((item) => `<div class="status"><strong>${item.player}</strong>: ${item.text}</div>`).join('')
+        : '<div class="status">No synced question history yet.</div>';
+    }
+
+    function renderRoomMeta() {
+      els.roomCodeBox.textContent = state.roomCode || '----';
+      const players = Object.entries(state.roomState?.players || {});
+      els.playersBox.textContent = players.length
+        ? players.map(([id, info]) => `${info.name}${id === state.playerId ? ' (you)' : ''}`).join(' • ')
+        : 'Waiting for players.';
+      const activeId = currentTurnPlayerId();
+      els.turnBar.textContent = state.roomState?.started
+        ? `Current turn: ${playerName(activeId)}${activeId === state.playerId ? ' (you)' : ''}`
+        : 'Waiting for both players to join.';
+      const secret = yourSecret();
+      els.secretBar.textContent = secret
+        ? `Your secret character: ${secret}`
+        : 'Your secret character will appear here after room sync.';
+      els.gameSection.classList.toggle('hidden', !state.roomState);
+      els.leaveRoomBtn.classList.toggle('hidden', !state.roomCode);
+      if (state.roomState?.winner) {
+        els.winnerBox.classList.remove('hidden');
+        els.winnerBox.innerHTML = `<strong>${state.roomState.winner.name}</strong> guessed <strong>${state.roomState.winner.guess}</strong>. Opponent secret was <strong>${state.roomState.winner.actual}</strong>.`;
+      } else {
+        els.winnerBox.classList.add('hidden');
+      }
+    }
+
+    function renderAll() {
+      renderQuestions();
+      renderBoard();
+      renderGuessOptions();
+      renderHistory();
+      renderRoomMeta();
+    }
+
+    async function createRoom() {
+      const roomCode = randomCode();
+      await subscribeRoom(roomCode, true);
+      attachJoinListener();
+      roomMessage(`Created room ${roomCode}. Share the page link and room code with your friend.`);
+    }
+
+    async function joinRoom() {
+      const code = els.joinCode.value.trim().toUpperCase();
+      if (!code) {
+        roomMessage('Enter a room code first.');
+        return;
+      }
+      await subscribeRoom(code, false);
+      attachJoinListener();
+      roomMessage(`Joined room ${code}. Waiting for host state.`);
+    }
+
+    async function applyAnswer(isYes) {
+      if (!state.roomState?.started || state.selectedQuestion === null) return;
+      const activeId = currentTurnPlayerId();
+      if (activeId !== state.playerId) {
+        roomMessage('Only the current player should sync the answer.');
+        return;
+      }
+      const q = questions[state.selectedQuestion];
+      state.roomState.history.push({ player: playerName(state.playerId), text: `${q.text} — ${isYes ? 'YES' : 'NO'}` });
+      state.selectedQuestion = null;
+      await broadcastState();
+      renderQuestions();
+      renderHistory();
+    }
+
+    async function endTurn() {
+      if (!state.roomState?.started) return;
+      state.roomState.turnIndex = (state.roomState.turnIndex + 1) % state.roomState.turnOrder.length;
+      await broadcastState();
+    }
+
+    async function makeGuess() {
+      if (!state.roomState?.started) return;
+      const targetId = opponentId();
+      if (!targetId) return;
+      const guess = els.guessSelect.value;
+      const actual = state.roomState.secrets[targetId];
+      state.roomState.winner = { name: playerName(state.playerId), guess, actual, won: guess === actual };
+      await broadcastState();
+    }
+
+    async function leaveRoom() {
+      if (state.channel) await state.channel.unsubscribe();
+      state.channel = null;
+      state.roomCode = null;
+      state.roomState = null;
+      state.selectedQuestion = null;
+      state.boardMarks = new Set();
+      state.boardHighlight = null;
+      renderAll();
+      roomMessage('You left the room.');
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      els.themeToggle.textContent = next === 'dark' ? '🌙' : '☀️';
+    }
+
+    els.saveConfigBtn.addEventListener('click', saveFields);
+    els.connectBtn.addEventListener('click', connectRealtime);
+    els.createRoomBtn.addEventListener('click', createRoom);
+    els.joinRoomBtn.addEventListener('click', joinRoom);
+    els.leaveRoomBtn.addEventListener('click', leaveRoom);
+    els.answerYesBtn.addEventListener('click', () => applyAnswer(true));
+    els.answerNoBtn.addEventListener('click', () => applyAnswer(false));
+    els.endTurnBtn.addEventListener('click', endTurn);
+    els.guessBtn.addEventListener('click', makeGuess);
+    els.copyCodeBtn.addEventListener('click', () => copyText(state.roomCode || ''));
+    els.copyLinkBtn.addEventListener('click', () => copyText(location.href));
+    els.themeToggle.addEventListener('click', toggleTheme);
+
+    renderAll();
+  </script>
+</body>
+</html>
